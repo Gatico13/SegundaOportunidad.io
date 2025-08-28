@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para ti 💌</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to top right, #ff9a9e, #fad0c4);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin-top: 1em;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 10s infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Querida Mich 💕</h1>
+    <p>
+    Esto es tan repentino que no se nisiquiera que escribir, pero intentare expresarme de la mejor manera,
+    Si estas dispuesta a dejame volver a tu lado, seria un sueño, y me asegurare de volverme mejor para ti,
+    asi como tu fuiste lo mejor para mi, acepto esta nueva oportunidad de estar de nuevo a tu lado❤️
+    </p>
+  </div>
+
+<audio id="musica" loop autoplay>
+  <source src="【Ado】永遠のあくる日 - Ado.mp3" type="audio/mpeg">
+</audio>
+
+  
+  <script>
+    // Crear corazones flotantes
+    const totalHearts = 30;
+    for (let i = 0; i < totalHearts; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+      heart.style.opacity = Math.random();
+      heart.style.transform = `scale(${0.5 + Math.random() * 1}) rotate(45deg)`;
+      document.body.appendChild(heart);
+
+      window.addEventListener("load", () => {
+    const musica = document.getElementById("musica");
+    musica.play().catch(() => {
+      // Si el navegador bloquea la reproducción automática
+      console.log("La reproducción automática fue bloqueada. Haz clic para reproducir.");
+    });
+  });
+  };
+  </script>
+</body>
+</html>
